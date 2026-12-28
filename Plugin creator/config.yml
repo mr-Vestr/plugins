@@ -1,0 +1,16 @@
+name: plugin_creator
+version: "3.1"
+sticker: mr_vestr/12
+link: https://github.com/mr-Vestr/plugins/releases/download/Plugin_creator_3.1/plugin_creator.plugin
+changelog_ru: |-
+  • Добавлена возможность скрыть кнопки из панели меню создания файла;
+  • Добавлены кнопки «Назад» / «Вперёд»;
+  • Добавлен выбор отображения кнопок в панели (иконки, текст, вместе);
+  • Появилась возможность назначить основную кнопку в меню создания файла на «Меню выбора»;
+  • Добавлен блок с информацией о введённом тексте (количество букв, строк, данных).
+changelog_en: |-
+  • Added the ability to hide buttons from the file creation menu panel;
+  • Added “Back” / “Forward” buttons;
+  • Added a choice of displaying buttons in the panel (icons, text, together);
+  • It is now possible to assign the main button in the file creation menu to the “Select Menu”;
+  • Added a block with information about the entered text (number of letters, lines, data).
