@@ -5,6 +5,30 @@
 
 <br>
 
+## Bot Builder
+<div align="center">
+<div>
+<img src="Bot Builder/screenshots/1.jpg" width="30%" />
+<img src="Bot Builder/screenshots/2.jpg" width="30%" />
+<img src="Bot Builder/screenshots/3.jpg" width="30%" />
+</div>
+</div>
+
+**Возможности:**
+- Конструктор и среда запуска Telegram-ботов прямо внутри exteraGram / AyuGram;
+- Визуальная настройка команд, триггеров, сообщений, кнопок, обработчиков и шагов с Python-кодом;
+- Импорт и экспорт ботов, включая запуск любых кастомных Python-ботов в изолированных песочницах с собственными библиотеками и файлами;
+- Временные переменные (TTL), постоянная таблица пользователей, состояния, блокировки, статистика и массовые рассылки;
+- Фоновый режим с уведомлением и быстрой остановкой всех ботов.
+
+### **Подробнее про [Bot Builder](Bot%20Builder/BOT_BUILDER_RU.md).**
+
+<br>
+
+---
+
+<br>
+
 ## Templates
 <div align="center">
 <div>

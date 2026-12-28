@@ -5,6 +5,30 @@
 
 <br>
 
+## Bot Builder
+<div align="center">
+<div>
+<img src="Bot Builder/screenshots/1.jpg" width="30%" />
+<img src="Bot Builder/screenshots/2.jpg" width="30%" />
+<img src="Bot Builder/screenshots/3.jpg" width="30%" />
+</div>
+</div>
+
+**Features:**
+- Telegram bot builder and runtime right inside exteraGram / AyuGram;
+- Visual editor for commands, triggers, messages, buttons, handlers, and Python code steps;
+- Import and export bots, including running custom Python bots inside isolated sandboxes with dedicated libraries and files;
+- Temporary variables (TTL), persistent user table, states, blocking, statistics, and broadcasts;
+- Background mode with a notification and one-tap stop for all bots.
+
+### **More about [Bot Builder](Bot%20Builder/BOT_BUILDER_EN.md).**
+
+<br>
+
+---
+
+<br>
+
 ## Templates
 <div align="center">
 <div>
