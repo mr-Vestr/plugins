@@ -7,16 +7,19 @@
 ### **🌟 Features:**
 
 - Create bots with a token from @BotFather and manage an unlimited number of bots directly inside Telegram;
-- Visual logic builder: **triggers** (commands, text, callbacks), **messages** (text, media, inline buttons), and **handlers** (multi-step workflows and the "Python Code" step);
+- Visual logic builder: **triggers** (commands, text, callbacks), **messages** (text, media, inline buttons, links with URL editing and highlighting in the formatting menu), and **handlers** (multi-step workflows, parallel message handling, expanded "If / Then" conditions, replace/append modes for user table cells, and the "Python Code" step in an isolated sandbox);
+- **Built-in chat with bot users** (for both builder and custom Python bots): text, photos, videos, albums, voice and video messages, audio, documents, stickers, GIFs, polls, checklists, reactions, and replies with full formatting preserved in both directions (including media captions);
+- **Chat history saving**: "Save chats" toggle in the bot's Data section with a delete-history confirmation dialog when turned off and a warning when opening a chat with saving disabled;
 - **Export & import**: share finished builder bots or import any Python bot from a `.py` / `.zip` file or pasted code;
 - **Custom Python bots** running in isolated sandboxes with their own `files` folder and `deps` libraries directory;
 - **Library manager**: install packages, remove them, check updates individually, or batch-update via "Check all updates";
 - **Sandbox file manager**: add files and photos, create and rename folders, and edit text files in place;
 - **Broadcasts**: send messages to bot users with flexible audience selection;
 - **User data**: temporary variables (with configurable TTL), persistent user table with custom columns, state tags, and user blocking;
-- **Statistics & logs**: overall summary across all bots, per-bot analytics, and event/error logs;
-- **Background mode** in exteraGram and AyuGram: turns on automatically while bots are running, turns off when all stop, and shows a notification with a "Disable" button;
-- **Support for 39 Telegram languages** (plus automatic system language detection).
+- **Statistics & logs**: overall summary across all bots, per-bot analytics, user cards with one-tap profile opening from the avatar and a chat button, and size-limited event/error logs;
+- **Interactive onboarding tour**: guided walkthroughs for both builder and custom Python bot settings;
+- **"Run bots in background"** in exteraGram and AyuGram: shared across all bots, turns on automatically while bots are running, turns off when all stop, and keeps its state after plugin updates;
+- **Update checks, built-in documentation button (RU / EN), and support for 40 Telegram languages** (plus automatic system language detection).
 
 ---
 
@@ -24,16 +27,17 @@
 
 #### For builder bots:
 - **Triggers** — rules for commands, text messages, or button callbacks;
-- **Messages** — response templates, media, and inline keyboards used inside workflows;
-- **Handlers** — chains of steps (send/forward messages, variables, states, user table, blocking, and "Python Code" step);
+- **Messages** — response templates, media, inline keyboards, and rich text formatting with links used inside workflows;
+- **Handlers** — chains of steps (send/forward messages, "If / Then" conditions checking ID, text, name, username, language, Premium status, and bot flag, variables, states, user table cells with replace/append modes, blocking, and "Python Code" step);
 - **Broadcasts** — compose and send messages to the bot's user base;
-- **Statistics / Users / Log** — monitor activity, custom data columns, states, and runtime logs;
+- **Statistics / Users / Log** — monitor activity, user cards with avatar profile opening and built-in chat, "Save chats" toggle, custom data columns, states, and runtime logs;
 - **Export / Import** — save and transfer bots between devices and users.
 
 #### For custom Python bots:
 - **Source Code** — built-in editor with automatic token and dependency detection on save;
 - **Libraries** — manage packages in the bot's isolated `deps` directory and check for updates;
 - **Files & Database** — browse folders/files in the sandbox (`files`) and edit text files;
+- **Statistics & Chat** — user cards, avatar profile opening, and built-in chat displaying messages and media;
 - **Log / Export / Delete** — runtime diagnostics, export, and cleanup.
 
 ---
