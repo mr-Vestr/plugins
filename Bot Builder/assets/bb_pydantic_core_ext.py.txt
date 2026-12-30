@@ -1,0 +1,22 @@
+import sys as _sys
+
+class _Stub:
+    def __init__(self, *args, **kwargs):
+        pass
+    def __call__(self, *args, **kwargs):
+        return None
+    def __getattr__(self, item):
+        return _Stub()
+    @classmethod
+    def __class_getitem__(cls, item):
+        return cls
+
+def __getattr__(name):
+    _pc = _sys.modules.get("pydantic_core")
+    if _pc is not None and hasattr(_pc, name):
+        return getattr(_pc, name)
+    if name.endswith("Error"):
+        cls = type(name, (Exception,), {})
+        globals()[name] = cls
+        return cls
+    return _Stub

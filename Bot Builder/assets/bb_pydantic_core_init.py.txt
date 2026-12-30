@@ -1,0 +1,153 @@
+PLUGIN_VERSION = "__REQ_VER__"
+_SHIM_REV = 8
+from . import core_schema
+from .core_schema import CoreSchema
+
+CoreSchemaType = str
+IncEx = object
+ExtraBehavior = str
+SchemaTypePath = list
+
+class PydanticUndefinedType:
+    def __repr__(self):
+        return "PydanticUndefined"
+    def __bool__(self):
+        return False
+
+PydanticUndefined = PydanticUndefinedType()
+
+class _MissingType:
+    def __repr__(self):
+        return "MISSING"
+    def __bool__(self):
+        return False
+
+MISSING = _MissingType()
+
+class ArgsKwargs:
+    def __init__(self, args=(), kwargs=None):
+        self.args = tuple(args)
+        self.kwargs = dict(kwargs or {})
+
+class CoreConfig(dict):
+    pass
+
+def validate_core_schema(schema, config=None):
+    return schema
+
+class ValidationError(ValueError):
+    @classmethod
+    def from_exception_data(cls, title, line_errors=None, input_type="python", hide_input=False):
+        return cls(str(title))
+    def errors(self, include_url=True, include_context=True, include_input=True):
+        return []
+    def error_count(self):
+        return 0
+
+class SchemaError(Exception):
+    pass
+
+class PydanticCustomError(ValueError):
+    def __init__(self, error_type, message_template, context=None):
+        super().__init__(str(message_template))
+        self.type = error_type
+
+class PydanticKnownError(PydanticCustomError):
+    pass
+
+class PydanticOmit(Exception):
+    pass
+
+class PydanticUseDefault(Exception):
+    pass
+
+class PydanticSerializationError(ValueError):
+    pass
+
+class PydanticSerializationUnexpectedValue(ValueError):
+    pass
+
+class InitErrorDetails(dict):
+    pass
+
+class ErrorDetails(dict):
+    pass
+
+from typing import Generic as _Generic, TypeVar as _TypeVar
+from datetime import tzinfo as _tzinfo
+
+_T = _TypeVar("_T")
+
+class Some(_Generic[_T]):
+    def __init__(self, value=None):
+        self.value = value
+
+class TzInfo(_tzinfo):
+    pass
+
+class Url(str):
+    def __new__(cls, url=""):
+        return super().__new__(cls, str(url))
+
+class MultiHostUrl(Url):
+    pass
+
+def _coerce_value(val, ann):
+    if val is PydanticUndefined:
+        return None
+    return val
+
+class SchemaValidator:
+    def __init__(self, schema=None, config=None):
+        self.schema = schema
+        self.config = config
+    def validate_python(self, value, strict=None, from_attributes=None, context=None, self_instance=None):
+        if self_instance is not None and isinstance(value, dict):
+            for k, v in value.items():
+                setattr(self_instance, k, v)
+            return self_instance
+        return value
+    def validate_json(self, value, strict=None, context=None, self_instance=None):
+        import json as _j
+        data = _j.loads(value) if isinstance(value, (str, bytes, bytearray)) else value
+        return self.validate_python(data, self_instance=self_instance)
+    def validate_assignment(self, model, field_name, field_value, strict=None, from_attributes=None, context=None):
+        setattr(model, field_name, field_value)
+        return model
+    def isinstance_python(self, value, strict=None, from_attributes=None, context=None):
+        return True
+    def get_default_value(self, strict=None, context=None):
+        return None
+
+class SchemaSerializer:
+    def __init__(self, schema=None, config=None):
+        self.schema = schema
+        self.config = config
+    def to_python(self, value, mode="python", include=None, exclude=None, by_alias=False, exclude_unset=False, exclude_defaults=False, exclude_none=False, round_trip=False, warnings=True, fallback=None, serialize_as_any=False):
+        if hasattr(value, "__dict__"):
+            d = {}
+            for k, v in value.__dict__.items():
+                if not k.startswith("_"):
+                    if exclude and k in exclude:
+                        continue
+                    if exclude_none and v is None:
+                        continue
+                    d[k] = self.to_python(v, mode=mode, exclude_none=exclude_none) if hasattr(v, "__dict__") else v
+            return d
+        return value
+    def to_json(self, value, **kwargs):
+        import json as _j
+        return _j.dumps(self.to_python(value), default=str).encode("utf-8")
+
+def to_jsonable_python(value, **kwargs):
+    return SchemaSerializer().to_python(value)
+
+def to_json(value, **kwargs):
+    return SchemaSerializer().to_json(value)
+
+def from_json(data, **kwargs):
+    import json as _j
+    return _j.loads(data)
+
+def list_all_errors():
+    return []

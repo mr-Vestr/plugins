@@ -1,0 +1,45 @@
+from .empty_state_view import _Bot_Ui_create_empty_state_view_2Mixin
+from .bot_avatar_view import _Bot_Ui_create_bot_avatar_view_3Mixin
+from .bot_card_view import _Bot_Ui_create_bot_card_view_4Mixin
+from .circle_icon_button import _Bot_Ui_make_circle_icon_btn_5Mixin
+from .loading_card import _Bot_Ui_create_lush_loading_card_6Mixin
+from .bot_header_card import _Bot_Ui_create_bot_header_card_10Mixin
+from .pill_button import _Bot_Ui_create_colored_pill_button_11Mixin
+from .bot_controls_view import _Bot_Ui_create_bot_controls_view_12Mixin
+from .value_button_item import _Bot_Ui_create_value_button_item_15Mixin
+from .placeholders import _Bot_Ui_render_placeholders_17Mixin
+from .placeholders_dict import _Bot_Ui_render_placeholders_dict_43Mixin
+from .inline_message_editor_view import _Bot_Ui_create_inline_message_editor_view_22Mixin
+from .draggable_processors_view import _Bot_Ui_create_draggable_processors_view_34Mixin
+from .library_card_view import _Bot_Ui_create_library_card_view_52Mixin
+from .fading_tile_text import _Bot_Ui_make_fading_tile_text_58Mixin
+from .stats_tiles_block import _Bot_Ui_create_stats_tiles_block_59Mixin
+from .users_search_bar_view import _Bot_Ui_create_users_search_bar_view_60Mixin
+from .user_card_view import _Bot_Ui_create_user_card_view_70Mixin
+from .users_table_view import _Bot_Ui_create_users_table_view_71Mixin
+from .overall_bots_stats_view import _Bot_Ui_create_overall_bots_stats_view_72Mixin
+
+
+class BotComponentsMixin(
+    _Bot_Ui_create_empty_state_view_2Mixin,
+    _Bot_Ui_create_bot_avatar_view_3Mixin,
+    _Bot_Ui_create_bot_card_view_4Mixin,
+    _Bot_Ui_make_circle_icon_btn_5Mixin,
+    _Bot_Ui_create_lush_loading_card_6Mixin,
+    _Bot_Ui_create_bot_header_card_10Mixin,
+    _Bot_Ui_create_colored_pill_button_11Mixin,
+    _Bot_Ui_create_bot_controls_view_12Mixin,
+    _Bot_Ui_create_value_button_item_15Mixin,
+    _Bot_Ui_render_placeholders_17Mixin,
+    _Bot_Ui_render_placeholders_dict_43Mixin,
+    _Bot_Ui_create_inline_message_editor_view_22Mixin,
+    _Bot_Ui_create_draggable_processors_view_34Mixin,
+    _Bot_Ui_create_library_card_view_52Mixin,
+    _Bot_Ui_make_fading_tile_text_58Mixin,
+    _Bot_Ui_create_stats_tiles_block_59Mixin,
+    _Bot_Ui_create_users_search_bar_view_60Mixin,
+    _Bot_Ui_create_user_card_view_70Mixin,
+    _Bot_Ui_create_users_table_view_71Mixin,
+    _Bot_Ui_create_overall_bots_stats_view_72Mixin,
+):
+    pass

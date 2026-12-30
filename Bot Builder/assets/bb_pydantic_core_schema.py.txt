@@ -1,0 +1,68 @@
+try:
+    from typing_extensions import Protocol as _Protocol, Generic as _Generic, TypeVar as _TypeVar
+except Exception:
+    from typing import Protocol as _Protocol, Generic as _Generic, TypeVar as _TypeVar
+
+_T = _TypeVar("_T")
+
+class CoreSchema(dict):
+    pass
+
+class ValidatorFunctionWrapHandler(_Protocol, _Generic[_T]):
+    def __call__(self, value, outer_location=None): ...
+
+class SerializerFunctionWrapHandler(_Protocol, _Generic[_T]):
+    def __call__(self, value): ...
+
+class ValidationInfo(_Protocol, _Generic[_T]):
+    @property
+    def config(self): ...
+    @property
+    def context(self): ...
+    @property
+    def data(self): ...
+    @property
+    def field_name(self): ...
+    @property
+    def mode(self): ...
+
+class FieldValidationInfo(ValidationInfo[_T], _Protocol):
+    pass
+
+class SerializationInfo(_Protocol, _Generic[_T]):
+    @property
+    def include(self): ...
+    @property
+    def exclude(self): ...
+    @property
+    def context(self): ...
+    @property
+    def mode(self): ...
+    @property
+    def by_alias(self): ...
+    @property
+    def exclude_unset(self): ...
+    @property
+    def exclude_defaults(self): ...
+    @property
+    def exclude_none(self): ...
+    @property
+    def round_trip(self): ...
+
+class FieldSerializationInfo(SerializationInfo[_T], _Protocol):
+    @property
+    def field_name(self): ...
+
+class _SchemaCallable(dict):
+    def __new__(cls, *args, **kwargs):
+        d = {"type": cls.PLUGIN_NAME}
+        if args:
+            d["args"] = args
+        d.update(kwargs)
+        return d
+    @classmethod
+    def __class_getitem__(cls, item):
+        return cls
+
+def __getattr__(name):
+    return type(name, (_SchemaCallable,), {})

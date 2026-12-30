@@ -1,0 +1,22 @@
+meta_version: '1.0'
+prefs_name: bot_builder_plugin
+sticker_tag: base_sticker_view
+links:
+  personal_url_ru: https://t.me/mr_vestr/?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21+%D0%9F%D0%B8%D1%88%D1%83+%D0%BF%D0%BE+%D0%BF%D0%BE%D0%B2%D0%BE%D0%B4%D1%83+%D0%BF%D0%BB%D0%B0%D0%B3%D0%B8%D0%BD%D0%B0+%C2%ABBot+Builder%C2%BB%3A%0D%0A
+  personal_url_en: https://t.me/mr_vestr/?text=Hello%21+I%27m+writing+regarding+the+%22Bot+Builder%22+plugin%3A%0D%0A
+settings_header:
+  subtitle_key: plugin_tagline
+  animate_first: true
+main_menu:
+  icon: msg_bot
+open_settings:
+  force_stickers: true
+how_it_works:
+  enabled: true
+  markdown: false
+  show_doc: true
+  doc_url_ru: https://github.com/mr-Vestr/plugins/blob/main/Bot%20Builder/BOT_BUILDER_RU.md
+  doc_url_en: https://github.com/mr-Vestr/plugins/blob/main/Bot%20Builder/BOT_BUILDER_EN.md
+updates:
+  enabled: true
+  url: https://raw.githubusercontent.com/mr-Vestr/plugins/refs/heads/main/Bot%20Builder/config.yml

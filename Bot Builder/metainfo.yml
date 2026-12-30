@@ -1,0 +1,9 @@
+id: bot_builder
+name: Bot Builder
+description: "Конструктор ботов прямо в Telegram.\n\nBot builder right in Telegram."
+author: '@mr_Vestr'
+version: '1.0'
+icon: mr_vestr/14
+app_version: '>=13.1.1'
+min_version: 13.1.1
+sdk_version: '>=1.4.5.0'

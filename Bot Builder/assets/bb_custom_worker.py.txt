@@ -1,0 +1,211 @@
+import json
+import os
+import sys
+import traceback
+
+_RAW_OUT = getattr(sys, "__stdout__", None) or sys.stdout
+try:
+    _EVENT_FD = int(os.environ.pop("BB_EVENT_FD", "-1") or -1)
+except Exception:
+    _EVENT_FD = -1
+
+
+def _emit_event(event):
+    if _EVENT_FD < 0:
+        return
+    try:
+        payload = (json.dumps(event, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+        view = memoryview(payload)
+        while view:
+            written = os.write(_EVENT_FD, view)
+            if written <= 0:
+                break
+            view = view[written:]
+    except Exception:
+        pass
+
+
+with open(sys.argv[1], "r", encoding="utf-8") as _cf:
+    _cfg = json.load(_cf)
+
+_sandbox = _cfg["sandbox_dir"]
+_deps = _cfg["deps_dir"]
+_files = _cfg["files_dir"]
+_code_path = _cfg["code_path"]
+_blocked_path = _cfg["blocked_path"]
+os.makedirs(_sandbox, exist_ok=True)
+os.makedirs(_deps, exist_ok=True)
+os.makedirs(_files, exist_ok=True)
+os.chdir(_sandbox)
+
+for _p in reversed([_deps, _files, _sandbox] + list(_cfg.get("sys_path") or [])):
+    if _p and isinstance(_p, str) and _p not in sys.path:
+        sys.path.insert(0, _p)
+
+
+class _LogStream:
+    _MAX_BUFFER = 4096
+
+    def __init__(self, stream, level):
+        self._stream = stream
+        self._level = level
+        self._buffer = ""
+
+    def _emit(self, line, continued=False):
+        prefix = "[ERROR] " if self._level == "ERROR" else ""
+        suffix = " [continued]" if continued else ""
+        self._stream.write(prefix + line + suffix + "\n")
+        self._stream.flush()
+
+    def write(self, value):
+        text = str(value or "")
+        total = len(text)
+        pos = 0
+        while pos < total:
+            newline = text.find("\n", pos)
+            end = total if newline < 0 else newline
+            segment = text[pos:end]
+            while segment:
+                room = self._MAX_BUFFER - len(self._buffer)
+                take = min(room, len(segment))
+                self._buffer += segment[:take]
+                segment = segment[take:]
+                if len(self._buffer) >= self._MAX_BUFFER:
+                    self._emit(self._buffer, continued=True)
+                    self._buffer = ""
+            if newline >= 0:
+                if self._buffer:
+                    self._emit(self._buffer)
+                    self._buffer = ""
+                pos = newline + 1
+            else:
+                pos = total
+        return total
+
+    def flush(self):
+        if self._buffer:
+            self._emit(self._buffer)
+            self._buffer = ""
+
+    def isatty(self):
+        return False
+
+    @property
+    def encoding(self):
+        return "utf-8"
+
+
+sys.stdout = _LogStream(_RAW_OUT, "INFO")
+sys.stderr = _LogStream(_RAW_OUT, "ERROR")
+
+_blocked_cache = {"mtime": None, "ids": set()}
+_seen_updates = set()
+_seen_out_msgs = set()
+
+
+def _blocked_ids():
+    try:
+        st = os.stat(_blocked_path)
+        mtime = getattr(st, "st_mtime_ns", st.st_mtime)
+        if mtime != _blocked_cache["mtime"]:
+            with open(_blocked_path, "r", encoding="utf-8") as _bf:
+                values = json.load(_bf)
+            _blocked_cache["ids"] = set(str(v) for v in values if v is not None)
+            _blocked_cache["mtime"] = mtime
+    except Exception:
+        pass
+    return _blocked_cache["ids"]
+
+
+_original_json_loads = json.loads
+
+
+def _tracked_json_loads(data, *args, **kwargs):
+    result = _original_json_loads(data, *args, **kwargs)
+    try:
+        if isinstance(result, dict) and result.get("ok") is True and isinstance(result.get("result"), list):
+            blocked = _blocked_ids()
+            filtered = []
+            for update in result["result"]:
+                if not isinstance(update, dict) or "update_id" not in update:
+                    filtered.append(update)
+                    continue
+                sender = None
+                for field in ("message", "edited_message", "callback_query", "inline_query", "chosen_inline_result", "shipping_query", "pre_checkout_query", "my_chat_member", "chat_member"):
+                    obj = update.get(field)
+                    if isinstance(obj, dict) and isinstance(obj.get("from"), dict) and obj["from"].get("id") is not None:
+                        sender = obj["from"]
+                        break
+                sender_id = str(sender.get("id")) if isinstance(sender, dict) and sender.get("id") is not None else ""
+                if sender_id and sender_id in blocked:
+                    continue
+                filtered.append(update)
+                update_id = update.get("update_id")
+                if update_id in _seen_updates:
+                    continue
+                if len(_seen_updates) > 600:
+                    _seen_updates.clear()
+                _seen_updates.add(update_id)
+                message = update.get("message")
+                callback = update.get("callback_query")
+                if isinstance(message, dict) and isinstance(message.get("from"), dict):
+                    _emit_event({"type": "stat", "mode": "command", "user": message["from"]})
+                    _emit_event({"type": "in_msg", "message": message})
+                elif isinstance(callback, dict) and isinstance(callback.get("from"), dict):
+                    _emit_event({"type": "stat", "mode": "click", "user": callback["from"]})
+            result["result"] = filtered
+        elif isinstance(result, dict) and result.get("ok") is True and isinstance(result.get("result"), dict):
+            _rm = result["result"]
+            _rc = _rm.get("chat")
+            _rf = _rm.get("from")
+            if "message_id" in _rm and isinstance(_rc, dict) and _rc.get("id") is not None and isinstance(_rf, dict) and _rf.get("is_bot") is True:
+                _okey = (str(_rc.get("id")), str(_rm.get("message_id")))
+                if _okey not in _seen_out_msgs:
+                    if len(_seen_out_msgs) > 600:
+                        _seen_out_msgs.clear()
+                    _seen_out_msgs.add(_okey)
+                    _emit_event({"type": "out_msg", "message": _rm})
+    except Exception:
+        pass
+    return result
+
+
+json.loads = _tracked_json_loads
+
+if os.path.isdir(os.path.join(_deps, "pydantic")):
+    try:
+        __import__("pydantic")
+    except Exception:
+        _fallback_source = _cfg.get("pydantic_fallback_source")
+        if _fallback_source:
+            try:
+                _fallback_ns = {"__name__": "_bb_pydantic_fallback"}
+                exec(compile(_fallback_source, "<bot-builder-pydantic-fallback>", "exec"), _fallback_ns, _fallback_ns)
+                _fallback_ns["_bb_install_pydantic_fallback"]()
+            except Exception:
+                pass
+
+
+try:
+    with open(_code_path, "r", encoding="utf-8", errors="replace") as _src:
+        _code = _src.read()
+    _namespace = {
+        "__name__": "__main__",
+        "__file__": _code_path,
+        "BOT_SANDBOX_DIR": _sandbox,
+        "BOT_FILES_DIR": _files,
+    }
+    exec(compile(_code, _code_path, "exec"), _namespace, _namespace)
+except ModuleNotFoundError as _missing:
+    _emit_event({"type": "missing", "module": str(getattr(_missing, "name", "") or "").split(".")[0]})
+    sys.exit(86)
+except BaseException:
+    traceback.print_exc(file=sys.stderr)
+    sys.stderr.flush()
+    sys.exit(1)
+finally:
+    try:
+        sys.stdout.flush()
+        sys.stderr.flush()
+    except Exception:
+        pass

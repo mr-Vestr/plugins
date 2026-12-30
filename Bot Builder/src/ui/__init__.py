@@ -1,0 +1,115 @@
+from .attached_function_actions_dialog import _Bot_Ui_attached_function_actions_dialog_35Mixin
+from .edit_trigger_value_dialog import _Bot_Ui_edit_trigger_value_dialog_16Mixin
+from .edit_user_cell_dialog import _Bot_Ui_edit_user_cell_dialog_42Mixin
+from .edit_user_var_value_dialog import _Bot_Ui_edit_user_var_value_dialog_68Mixin
+from .enter_broadcast_ids_dialog import _Bot_Ui_enter_broadcast_ids_dialog_64Mixin
+from .install_packages_with_sheet import _Bot_Ui_install_packages_with_sheet_50Mixin
+from .manage_user_columns_dialog import _Bot_Ui_manage_user_columns_dialog_41Mixin
+from .open_add_broadcast_user_sheet import _Bot_Ui_open_add_broadcast_user_sheet_63Mixin
+from .open_file_picker_attach_alert import _Bot_Ui_open_file_picker_attach_alert_45Mixin
+from .open_telegram_chat_attach_alert import _Bot_Ui_open_telegram_chat_attach_alert_25Mixin
+from .pick_add_step_dialog import _Bot_Ui_pick_add_step_dialog_30Mixin
+from .pick_broadcast_message_dialog import _Bot_Ui_pick_broadcast_message_dialog_61Mixin
+from .pick_broadcast_weekdays_sheet import _Bot_Ui_pick_broadcast_weekdays_sheet_62Mixin
+from .pick_create_trigger_dialog import _Bot_Ui_pick_create_trigger_dialog_19Mixin
+from .pick_message_attachment_dialog import _Bot_Ui_pick_message_attachment_dialog_26Mixin
+from .pick_step_column_sheet import _Bot_Ui_pick_step_column_sheet_32Mixin
+from .pick_step_cond_type_sheet import _Bot_Ui_pick_step_cond_type_sheet_29Mixin
+from .pick_step_message_dialog import _Bot_Ui_pick_step_message_dialog_33Mixin
+from .pick_step_state_sheet import _Bot_Ui_pick_step_state_sheet_39Mixin
+from .pick_step_var_sheet import _Bot_Ui_pick_step_var_sheet_38Mixin
+from .pick_trigger_message_dialog import _Bot_Ui_pick_trigger_message_dialog_21Mixin
+from .prompt_add_user_var_dialog import _Bot_Ui_prompt_add_user_var_dialog_67Mixin
+from .prompt_create_sandbox_folder_sheet import _Bot_Ui_prompt_create_sandbox_folder_sheet_53Mixin
+from .prompt_import_token_dialog import _Bot_Ui_prompt_import_token_dialog_49Mixin
+from .prompt_register_user_state_dialog import _Bot_Ui_prompt_register_user_state_dialog_65Mixin
+from .prompt_text_file_name_sheet import _Bot_Ui_prompt_text_file_name_sheet_56Mixin
+from .rename_message_attachment_sheet import _Bot_Ui_rename_message_attachment_sheet_24Mixin
+from .rename_sandbox_file_sheet import _Bot_Ui_rename_sandbox_file_sheet_57Mixin
+from .background_work_prompt import _Bot_Ui_show_background_work_prompt_14Mixin
+from .battery_optimization_prompt import _Bot_Ui_show_battery_optimization_prompt_13Mixin
+from .bot_info_sheet import _Bot_Ui_show_bot_info_sheet_9Mixin
+from .bot_state_input_sheet import _Bot_Ui_show_bot_state_input_sheet_37Mixin
+from .bot_var_input_sheet import _Bot_Ui_show_bot_var_input_sheet_36Mixin
+from .change_bot_token_dialog import _Bot_Ui_show_change_bot_token_dialog_7Mixin
+from .column_input_sheet import _Bot_Ui_show_column_input_sheet_40Mixin
+from .create_bot_dialog import _Bot_Ui_show_create_bot_dialog_1Mixin
+from .custom_bot_code_editor_sheet import _Bot_Ui_show_custom_bot_code_editor_sheet_8Mixin
+from .custom_code_editor_sheet import _Bot_Ui_show_custom_code_editor_sheet_31Mixin
+from .error_bulletin import _Bot_Ui_show_error_bulletin_0Mixin
+from .bot_types_info_sheet import _Bot_Ui_show_bot_types_info_sheet_48Mixin
+from .import_code_editor_sheet import _Bot_Ui_show_import_code_editor_sheet_47Mixin
+from .import_success_bulletin import _Bot_Ui_show_import_success_bulletin_46Mixin
+from .lib_input_sheet import _Bot_Ui_show_lib_input_sheet_51Mixin
+from .log_settings_sheet import _Bot_Ui_show_log_settings_sheet_44Mixin
+from .message_attachment_options import _Bot_Ui_show_message_attachment_options_23Mixin
+from .message_picker_sheet import _Bot_Ui_show_message_picker_sheet_20Mixin
+from .sandbox_file_item_options import _Bot_Ui_show_sandbox_file_item_options_54Mixin
+from .step_python_code_editor_sheet import _Bot_Ui_show_step_python_code_editor_sheet_28Mixin
+from .step_python_info_sheet import _Bot_Ui_show_step_python_info_sheet_27Mixin
+from .templates_action_sheet import _Bot_Ui_show_templates_action_sheet_18Mixin
+from .text_file_editor_sheet import _Bot_Ui_show_text_file_editor_sheet_55Mixin
+from .user_states_sheet import _Bot_Ui_show_user_states_sheet_66Mixin
+from .user_vars_sheet import _Bot_Ui_show_user_vars_sheet_69Mixin
+from .bot_onboarding_tour import _Bot_Ui_bot_onboarding_tour_70Mixin
+from .bot_user_chat import _Bot_Ui_bot_user_chat_71Mixin
+
+
+class BotUiMixin(
+    _Bot_Ui_attached_function_actions_dialog_35Mixin,
+    _Bot_Ui_edit_trigger_value_dialog_16Mixin,
+    _Bot_Ui_edit_user_cell_dialog_42Mixin,
+    _Bot_Ui_edit_user_var_value_dialog_68Mixin,
+    _Bot_Ui_enter_broadcast_ids_dialog_64Mixin,
+    _Bot_Ui_install_packages_with_sheet_50Mixin,
+    _Bot_Ui_manage_user_columns_dialog_41Mixin,
+    _Bot_Ui_open_add_broadcast_user_sheet_63Mixin,
+    _Bot_Ui_open_file_picker_attach_alert_45Mixin,
+    _Bot_Ui_open_telegram_chat_attach_alert_25Mixin,
+    _Bot_Ui_pick_add_step_dialog_30Mixin,
+    _Bot_Ui_pick_broadcast_message_dialog_61Mixin,
+    _Bot_Ui_pick_broadcast_weekdays_sheet_62Mixin,
+    _Bot_Ui_pick_create_trigger_dialog_19Mixin,
+    _Bot_Ui_pick_message_attachment_dialog_26Mixin,
+    _Bot_Ui_pick_step_column_sheet_32Mixin,
+    _Bot_Ui_pick_step_cond_type_sheet_29Mixin,
+    _Bot_Ui_pick_step_message_dialog_33Mixin,
+    _Bot_Ui_pick_step_state_sheet_39Mixin,
+    _Bot_Ui_pick_step_var_sheet_38Mixin,
+    _Bot_Ui_pick_trigger_message_dialog_21Mixin,
+    _Bot_Ui_prompt_add_user_var_dialog_67Mixin,
+    _Bot_Ui_prompt_create_sandbox_folder_sheet_53Mixin,
+    _Bot_Ui_prompt_import_token_dialog_49Mixin,
+    _Bot_Ui_prompt_register_user_state_dialog_65Mixin,
+    _Bot_Ui_prompt_text_file_name_sheet_56Mixin,
+    _Bot_Ui_rename_message_attachment_sheet_24Mixin,
+    _Bot_Ui_rename_sandbox_file_sheet_57Mixin,
+    _Bot_Ui_show_background_work_prompt_14Mixin,
+    _Bot_Ui_show_battery_optimization_prompt_13Mixin,
+    _Bot_Ui_show_bot_info_sheet_9Mixin,
+    _Bot_Ui_show_bot_state_input_sheet_37Mixin,
+    _Bot_Ui_show_bot_var_input_sheet_36Mixin,
+    _Bot_Ui_show_change_bot_token_dialog_7Mixin,
+    _Bot_Ui_show_column_input_sheet_40Mixin,
+    _Bot_Ui_show_create_bot_dialog_1Mixin,
+    _Bot_Ui_show_custom_bot_code_editor_sheet_8Mixin,
+    _Bot_Ui_show_custom_code_editor_sheet_31Mixin,
+    _Bot_Ui_show_error_bulletin_0Mixin,
+    _Bot_Ui_show_bot_types_info_sheet_48Mixin,
+    _Bot_Ui_show_import_code_editor_sheet_47Mixin,
+    _Bot_Ui_show_import_success_bulletin_46Mixin,
+    _Bot_Ui_show_lib_input_sheet_51Mixin,
+    _Bot_Ui_show_log_settings_sheet_44Mixin,
+    _Bot_Ui_show_message_attachment_options_23Mixin,
+    _Bot_Ui_show_message_picker_sheet_20Mixin,
+    _Bot_Ui_show_sandbox_file_item_options_54Mixin,
+    _Bot_Ui_show_step_python_code_editor_sheet_28Mixin,
+    _Bot_Ui_show_step_python_info_sheet_27Mixin,
+    _Bot_Ui_show_templates_action_sheet_18Mixin,
+    _Bot_Ui_show_text_file_editor_sheet_55Mixin,
+    _Bot_Ui_show_user_states_sheet_66Mixin,
+    _Bot_Ui_show_user_vars_sheet_69Mixin,
+    _Bot_Ui_bot_onboarding_tour_70Mixin,
+    _Bot_Ui_bot_user_chat_71Mixin,
+):
+    pass
